@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tic Tac Toe — Glass UI</title>
+
+  <!-- Lexend font -->
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app" aria-labelledby="appTitle">
+    <header class="header">
+      <h1 id="appTitle" class="title">Tic-Tac-Toe</h1>
+      <p class="subtitle">Play - X vs O</p>
+    </header>
+
+    <section class="controls" aria-label="Game controls">
+      <div class="btn-row">
+        <button id="startBtn" class="btn primary" type="button">Start</button>
+        <button id="continueBtn" class="btn" type="button" hidden>Continue</button>
+        <button id="resetBtn" class="btn danger" type="button">Reset</button>
+      </div>
+      <div class="status" id="status" aria-live="polite">Press Start to begin</div>
+    </section>
+
+    <section class="game-area" aria-label="Tic tac toe board and scores">
+      <div class="scoreboard" aria-hidden="false">
+        <div class="score">
+          <div class="label">X</div>
+          <div id="scoreX" class="value">0</div>
+        </div>
+        <div class="vs">VS</div>
+        <div class="score">
+          <div class="label">O</div>
+          <div id="scoreO" class="value">0</div>
+        </div>
+      </div>
+
+      <div class="board-wrap" role="region" aria-label="Tic tac toe board">
+        <!-- grid: we use buttons for accessibility and keyboard focus -->
+        <div id="board" class="board" role="grid" aria-label="3 by 3 tic tac toe board">
+          <!-- 9 cells inserted by HTML for clarity -->
+          <button class="cell" role="gridcell" aria-label="cell 1" data-index="0" tabindex="-1"></button>
+          <button class="cell" role="gridcell" aria-label="cell 2" data-index="1" tabindex="-1"></button>
+          <button class="cell" role="gridcell" aria-label="cell 3" data-index="2" tabindex="-1"></button>
+
+          <button class="cell" role="gridcell" aria-label="cell 4" data-index="3" tabindex="-1"></button>
+          <button class="cell" role="gridcell" aria-label="cell 5" data-index="4" tabindex="-1"></button>
+          <button class="cell" role="gridcell" aria-label="cell 6" data-index="5" tabindex="-1"></button>
+
+          <button class="cell" role="gridcell" aria-label="cell 7" data-index="6" tabindex="-1"></button>
+          <button class="cell" role="gridcell" aria-label="cell 8" data-index="7" tabindex="-1"></button>
+          <button class="cell" role="gridcell" aria-label="cell 9" data-index="8" tabindex="-1"></button>
+        </div>
+      </div>
+
+      <div class="legend">
+        <small>Tip: use arrow keys to move and Enter/Space to place (mobile: tap cells).</small>
+      </div>
+    </section>
+
+    
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

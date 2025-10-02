@@ -1,0 +1,142 @@
+/* styles.css
+   Glassmorphism aesthetic, CSS variables for easy theming.
+   Responsive and mobile-friendly touch targets.
+*/
+
+/* ========== Theme variables ========== */
+:root{
+  --bg: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  --page-bg: #0f1724;
+  --card-bg: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.08);
+  --accent: #7c3aed;      /* purple */
+  --accent-2: #06b6d4;    /* teal */
+  --text: #e6eef8;
+  --muted: #a9b4c8;
+  --danger: #ef4444;
+  --radius: 14px;
+  --gap: 14px;
+  --cell-size: 96px;      /* base, scales down on small screens */
+  --shadow: 0 6px 24px rgba(2,6,23,0.6);
+  --font: 'Lexend', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+/* ========== Reset & page ========== */
+* { box-sizing: border-box; }
+html,body { height:100%; margin:0; padding:0; font-family: var(--font); background: var(--page-bg); color:var(--text); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+body { display:flex; align-items:center; justify-content:center; padding:28px; }
+
+/* App container */
+.app {
+  width:100%;
+  max-width:540px;
+  border-radius: 20px;
+  padding:20px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px) saturate(120%);
+}
+
+/* Header */
+.header { text-align:center; margin-bottom:8px; }
+.title { font-size:1.6rem; margin:6px 0 0; letter-spacing:0.4px; }
+.subtitle { margin:4px 0 12px; color:var(--muted); font-size:0.92rem; }
+
+/* Controls */
+.controls { display:flex; flex-direction:column; gap:10px; align-items:center; margin-bottom:12px; }
+.btn-row { display:flex; gap:10px; }
+.btn {
+  padding:10px 14px;
+  font-weight:600;
+  border-radius:12px;
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.06);
+  color:var(--text);
+  cursor:pointer;
+  min-width:84px;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s;
+}
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: linear-gradient(135deg,var(--accent),var(--accent-2)); border:none; color:white; box-shadow: 0 6px 18px rgba(124,58,237,0.16); }
+.btn.danger { background: linear-gradient(180deg, rgba(239,68,68,0.12), rgba(239,68,68,0.06)); border:1px solid rgba(239,68,68,0.14); }
+.btn[hidden] { display:none !important; }
+
+.status {
+  margin-top:6px;
+  padding:8px 12px;
+  border-radius:12px;
+  background: var(--card-bg);
+  color:var(--text);
+  min-width:220px;
+  text-align:center;
+  font-weight:600;
+}
+
+/* Scoreboard */
+.game-area { display:flex; flex-direction:column; gap:10px; align-items:center; margin-top:10px; }
+.scoreboard { display:flex; align-items:center; gap:12px; padding:10px; border-radius:12px; background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); border:1px solid var(--glass-border); }
+.score { text-align:center; min-width:64px; }
+.score .label { color:var(--muted); font-weight:600; }
+.score .value { font-size:1.4rem; font-weight:700; margin-top:2px; }
+
+/* Board */
+.board-wrap { padding:12px; display:flex; justify-content:center; align-items:center; width:100%; }
+.board {
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:10px;
+  width: calc(var(--cell-size) * 3 + 20px);
+  max-width:100%;
+  touch-action: manipulation;
+}
+.cell {
+  aspect-ratio: 1 / 1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-weight:800;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:12px;
+  border: 1px solid rgba(255,255,255,0.04);
+  cursor:pointer;
+  user-select:none;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.45);
+  color:var(--text);
+}
+.cell:focus { outline: 3px solid rgba(124,58,237,0.18); transform: translateY(-3px); }
+.cell:hover { transform: translateY(-2px); }
+
+/* X and O color accents */
+.cell.x { color: #ffd166; text-shadow: 0 2px 6px rgba(0,0,0,0.4); } /* soft yellow */
+.cell.o { color: #7fe3ff; text-shadow: 0 2px 6px rgba(0,0,0,0.34); }  /* soft cyan */
+
+/* Winner highlight */
+.cell.win {
+  background: linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.06));
+  border: 1px solid rgba(255,255,255,0.12);
+  transform: scale(1.04);
+  box-shadow: 0 10px 28px rgba(2,6,23,0.55);
+}
+
+/* Legend and footer */
+.legend { color:var(--muted); font-size:0.82rem; margin-top:6px; text-align:center; }
+.footer { margin-top:14px; text-align:center; color:var(--muted); font-size:0.78rem; }
+
+/* Responsive adjustments */
+@media (max-width:420px){
+  :root { --cell-size: 72px; --gap:10px; }
+  .app { padding:14px; border-radius:16px; }
+  .title { font-size:1.25rem; }
+  .btn { padding:8px 10px; min-width:64px; font-size:0.95rem; }
+  .score .value { font-size:1.2rem; }
+  .board { gap:8px; width: calc(var(--cell-size) * 3 + 16px); }
+}
+
+/* Very small phones */
+@media (max-width:340px){
+  :root { --cell-size: 60px; }
+  .cell { font-size: clamp(1.3rem, 3.6vw, 2.2rem); }
+}
